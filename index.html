@@ -1,0 +1,1840 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f8f4">
+
+    <title>NexusBook | معرفی سامانه کتاب</title>
+    <meta name="description" content="NexusBook یک پلتفرم کتاب‌محور برای کشف و دسترسی به کتاب‌های متنوع است. مشاهده معرفی پروژه و ورود به سامانه اصلی.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            color-scheme: light;
+
+            --bg: #f7f8f4;
+            --surface: #ffffff;
+            --surface2: #eef3ed;
+            --text: #19352a;
+            --muted: #74867b;
+            --green: #087a55;
+            --green2: #11966a;
+            --green-soft: #e4f2e9;
+            --gold: #c6a13b;
+            --border: #e4eae3;
+            --shadow: 0 12px 35px rgba(20, 55, 37, .07);
+            --hero-gradient: linear-gradient(135deg, #edf5ed, #f9f9f4);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+
+            --bg: #08140f;
+            --surface: #102119;
+            --surface2: #152b20;
+            --text: #eaf3ed;
+            --muted: #92a99a;
+            --green: #16a879;
+            --green2: #27c18d;
+            --green-soft: #183a2a;
+            --gold: #d5b04b;
+            --border: rgba(255,255,255,.08);
+            --shadow: 0 12px 35px rgba(0,0,0,.2);
+            --hero-gradient: linear-gradient(135deg, #10291e, #0b1912);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            transition: background .25s, color .25s;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 44px));
+            margin: auto;
+        }
+
+        /* TOP NOTICE */
+
+        .top-notice {
+            background: var(--green);
+            color: white;
+            padding: 8px 15px;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .top-notice span {
+            opacity: .8;
+            margin-right: 5px;
+        }
+
+        /* HEADER */
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: color-mix(in srgb, var(--bg) 91%, transparent);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            min-height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 21px;
+            font-weight: 900;
+            direction: ltr;
+        }
+
+        .brand-icon {
+            width: 37px;
+            height: 37px;
+            display: grid;
+            place-items: center;
+            color: white;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #12a274, #075b40);
+        }
+
+        .brand span {
+            color: var(--green);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--green);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .theme-button,
+        .menu-button {
+            width: 37px;
+            height: 37px;
+            display: grid;
+            place-items: center;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .menu-button {
+            display: none;
+        }
+
+        /* BUTTONS */
+
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+            transition: .25s;
+            cursor: pointer;
+        }
+
+        .button-primary {
+            background: var(--green);
+            color: white;
+            box-shadow: 0 7px 20px rgba(8,122,85,.15);
+        }
+
+        .button-primary:hover {
+            background: var(--green2);
+            transform: translateY(-3px);
+        }
+
+        .button-outline {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .button-outline:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 85px 0 75px;
+            background: var(--hero-gradient);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 430px;
+            height: 430px;
+            background: var(--green-soft);
+            filter: blur(100px);
+            border-radius: 50%;
+            left: -180px;
+            top: -180px;
+            opacity: .8;
+        }
+
+        .hero-grid {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .project-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--green-soft);
+            color: var(--green);
+            border: 1px solid color-mix(in srgb, var(--green) 15%, transparent);
+            padding: 8px 13px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 800;
+            margin-bottom: 23px;
+        }
+
+        .project-label i {
+            width: 7px;
+            height: 7px;
+            background: var(--green);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 4.5vw, 58px);
+            font-weight: 900;
+            line-height: 1.55;
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: var(--green);
+        }
+
+        .hero-description {
+            max-width: 490px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 2.5;
+            margin-top: 17px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 11px;
+            margin-top: 28px;
+        }
+
+        .hero-footnote {
+            margin-top: 17px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        /* HERO VISUAL */
+
+        .visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 350px;
+            position: relative;
+        }
+
+        .visual-card {
+            width: 285px;
+            height: 325px;
+            border-radius: 23px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .visual-card::before {
+            content: "";
+            position: absolute;
+            inset: 13px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        .visual-symbol {
+            font-size: 100px;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .visual-card h2 {
+            direction: ltr;
+            font-size: 27px;
+            font-weight: 900;
+        }
+
+        .visual-card p {
+            direction: ltr;
+            font-size: 9px;
+            letter-spacing: 4px;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .visual-badge {
+            position: absolute;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            padding: 12px 15px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .badge-one {
+            top: 40px;
+            right: 0;
+        }
+
+        .badge-two {
+            bottom: 35px;
+            left: 0;
+        }
+
+        /* SECTION COMMON */
+
+        .section {
+            padding: 75px 0;
+        }
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-heading.center {
+            text-align: center;
+        }
+
+        .section-kicker {
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(24px, 3vw, 32px);
+            font-weight: 900;
+            margin-top: 9px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 2.2;
+            margin-top: 10px;
+        }
+
+        /* ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 20px;
+            font-weight: 900;
+            line-height: 1.9;
+            margin-bottom: 14px;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 2.5;
+            margin-bottom: 12px;
+        }
+
+        .about-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-panel-title {
+            font-size: 13px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .about-item {
+            display: flex;
+            gap: 13px;
+            align-items: flex-start;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-item:last-child {
+            border: 0;
+        }
+
+        .about-item-icon {
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: var(--green-soft);
+            color: var(--green);
+        }
+
+        .about-item h4 {
+            font-size: 12px;
+        }
+
+        .about-item p {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 5px;
+            line-height: 1.9;
+        }
+
+        /* FEATURES */
+
+        .features-section {
+            background: var(--surface2);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .feature-card {
+            padding: 22px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            transition: .25s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--green);
+        }
+
+        .feature-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: var(--green-soft);
+            color: var(--green);
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 2.2;
+        }
+
+        /* CATEGORIES */
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .category {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 15px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: .25s;
+        }
+
+        .category:hover {
+            border-color: var(--green);
+        }
+
+        .category-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            background: var(--surface2);
+            border-radius: 10px;
+            font-size: 19px;
+        }
+
+        .category h3 {
+            font-size: 12px;
+        }
+
+        .category p {
+            color: var(--muted);
+            font-size: 9px;
+            margin-top: 4px;
+        }
+
+        /* HOW TO ENTER */
+
+        .entry-section {
+            background: var(--surface2);
+        }
+
+        .entry-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            padding: 35px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .entry-label {
+            display: inline-flex;
+            background: var(--green-soft);
+            color: var(--green);
+            padding: 7px 11px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .entry-content h2 {
+            font-size: 24px;
+            font-weight: 900;
+            line-height: 1.8;
+        }
+
+        .entry-content p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 2.3;
+            margin-top: 12px;
+        }
+
+        .entry-action {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 22px;
+        }
+
+        .entry-action h3 {
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .entry-action p {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 2;
+            margin-bottom: 17px;
+        }
+
+        .url-box {
+            direction: ltr;
+            text-align: left;
+            overflow-wrap: anywhere;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 11px;
+            border-radius: 8px;
+            color: var(--green);
+            font-size: 10px;
+            margin-bottom: 14px;
+        }
+
+        .entry-action .button {
+            width: 100%;
+        }
+
+        .external-note {
+            text-align: center;
+            color: var(--muted);
+            font-size: 9px;
+            margin-top: 12px;
+        }
+
+        /* IMPORTANT NOTICE */
+
+        .notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            padding: 17px;
+            border-radius: 12px;
+            border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--border));
+            background: color-mix(in srgb, var(--gold) 8%, var(--surface));
+            margin-top: 20px;
+        }
+
+        .notice-icon {
+            color: var(--gold);
+            font-size: 20px;
+        }
+
+        .notice p {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 2.2;
+        }
+
+        .notice strong {
+            color: var(--text);
+        }
+
+        /* TECH */
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 13px;
+        }
+
+        .tech-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .tech-card span {
+            display: block;
+            font-size: 20px;
+            color: var(--green);
+            margin-bottom: 8px;
+        }
+
+        .tech-card h3 {
+            font-size: 12px;
+        }
+
+        .tech-card p {
+            color: var(--muted);
+            font-size: 9px;
+            margin-top: 5px;
+        }
+
+        /* FINAL CTA */
+
+        .final-cta {
+            text-align: center;
+            padding: 55px 25px;
+            background: var(--hero-gradient);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+
+        .final-cta h2 {
+            font-size: clamp(23px, 3vw, 33px);
+            font-weight: 900;
+        }
+
+        .final-cta p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 2.2;
+            max-width: 500px;
+            margin: 13px auto 23px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid var(--border);
+            margin-top: 70px;
+            padding: 27px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-content p {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .footer-content a:last-child {
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* ANIMATION */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(17px);
+            transition: .65s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* TABLET */
+
+        @media(max-width: 850px) {
+            .hero-grid {
+                gap: 20px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .visual-card {
+                width: 235px;
+                height: 280px;
+            }
+
+            .visual-symbol {
+                font-size: 75px;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 600px) {
+            .container {
+                width: calc(100% - 30px);
+            }
+
+            .top-notice {
+                font-size: 9px;
+                padding: 7px;
+            }
+
+            .navbar {
+                min-height: 59px;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            .brand-icon {
+                width: 32px;
+                height: 32px;
+            }
+
+            .menu-button {
+                display: grid;
+            }
+
+            .theme-button,
+            .menu-button {
+                width: 33px;
+                height: 33px;
+                font-size: 14px;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 59px;
+                right: 15px;
+                left: 15px;
+                flex-direction: column;
+                align-items: stretch;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 8px;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 11px;
+            }
+
+            .nav-actions .button {
+                display: none;
+            }
+
+            .hero {
+                padding: 55px 0 40px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .project-label {
+                font-size: 9px;
+                padding: 7px 10px;
+                margin-bottom: 14px;
+            }
+
+            .hero h1 {
+                font-size: clamp(30px, 8vw, 38px);
+                letter-spacing: -.7px;
+            }
+
+            .hero-description {
+                font-size: 11px;
+                line-height: 2.2;
+                margin: 12px auto 0;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+                margin-top: 19px;
+            }
+
+            .button {
+                padding: 10px 14px;
+                font-size: 10px;
+            }
+
+            .hero-footnote {
+                font-size: 9px;
+            }
+
+            .visual {
+                min-height: 255px;
+            }
+
+            .visual-card {
+                width: 190px;
+                height: 220px;
+                border-radius: 17px;
+            }
+
+            .visual-symbol {
+                font-size: 62px;
+            }
+
+            .visual-card h2 {
+                font-size: 20px;
+            }
+
+            .visual-card p {
+                font-size: 7px;
+            }
+
+            .visual-badge {
+                padding: 9px;
+                font-size: 9px;
+            }
+
+            .badge-one {
+                top: 22px;
+            }
+
+            .badge-two {
+                bottom: 22px;
+            }
+
+            .section {
+                padding: 48px 0;
+            }
+
+            .section-heading {
+                margin-bottom: 24px;
+            }
+
+            .section-heading h2 {
+                font-size: 23px;
+            }
+
+            .section-heading p {
+                font-size: 10px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .about-text h3 {
+                font-size: 18px;
+            }
+
+            .about-text p {
+                font-size: 11px;
+            }
+
+            .about-panel {
+                padding: 18px;
+            }
+
+            .feature-grid,
+            .category-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .feature-card {
+                padding: 16px;
+            }
+
+            .feature-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 17px;
+                margin-bottom: 10px;
+            }
+
+            .feature-card h3 {
+                font-size: 12px;
+            }
+
+            .feature-card p {
+                font-size: 10px;
+            }
+
+            .category {
+                padding: 11px;
+            }
+
+            .category-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 16px;
+            }
+
+            .entry-card {
+                grid-template-columns: 1fr;
+                padding: 18px;
+                gap: 20px;
+            }
+
+            .entry-content h2 {
+                font-size: 21px;
+            }
+
+            .entry-content p {
+                font-size: 11px;
+            }
+
+            .entry-action {
+                padding: 15px;
+            }
+
+            .url-box {
+                font-size: 9px;
+            }
+
+            .notice {
+                padding: 12px;
+            }
+
+            .notice p {
+                font-size: 10px;
+            }
+
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .final-cta {
+                padding: 38px 16px;
+            }
+
+            .final-cta h2 {
+                font-size: 23px;
+            }
+
+            .final-cta p {
+                font-size: 10px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                justify-content: center;
+            }
+        }
+
+        @media(max-width: 350px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero-buttons .button {
+                width: 100%;
+            }
+
+            .visual {
+                min-height: 225px;
+            }
+
+            .visual-card {
+                width: 165px;
+                height: 195px;
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT -->
+
+    <div class="top-notice">
+        صفحه معرفی پروژه NexusBook
+        <span> | برای استفاده از سامانه، وارد وب‌سایت اصلی شوید.</span>
+    </div>
+
+
+    <!-- HEADER -->
+
+    <header class="header">
+        <div class="container navbar">
+
+            <a href="#home" class="brand">
+                <div class="brand-icon">N</div>
+                <div>Nexus<span>Book</span></div>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">معرفی پروژه</a>
+                <a href="#about">درباره سامانه</a>
+                <a href="#features">قابلیت‌ها</a>
+                <a href="#technology">فناوری‌ها</a>
+                <a href="#entry">راهنمای ورود</a>
+            </nav>
+
+            <div class="nav-actions">
+
+                <button class="theme-button"
+                        id="themeToggle"
+                        aria-label="تغییر پوسته">
+                    ☾
+                </button>
+
+                <a class="button button-primary"
+                   href="https://isa-geek-therapist-disco.trycloudflare.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    ورود به سامانه اصلی ↗
+                </a>
+
+                <button class="menu-button"
+                        id="menuToggle"
+                        aria-label="منوی سایت"
+                        aria-expanded="false">
+                    ☰
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero" id="home">
+
+            <div class="container hero-grid">
+
+                <div>
+
+                    <div class="project-label">
+                        <i></i>
+                        معرفی رسمی پروژه | NEXUSBOOK
+                    </div>
+
+                    <h1>
+                        دنیای کتاب‌ها،
+                        <span>در یک نقطه.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        نکسوس‌بوک یک پلتفرم آنلاین کتاب‌محور است که با هدف
+                        ایجاد تجربه‌ای منظم و ساده برای کشف، بررسی و دسترسی
+                        به کتاب‌های متنوع طراحی شده است.
+
+                        این پروژه تلاش می‌کند ارتباط میان علاقه‌مندان کتاب
+                        و دنیای گسترده دانش و مطالعه را آسان‌تر کند.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="https://isa-geek-therapist-disco.trycloudflare.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="button button-primary">
+                            ورود به وب‌سایت اصلی NexusBook
+                            ↗
+                        </a>
+
+                        <a href="#about" class="button button-outline">
+                            آشنایی با پروژه
+                        </a>
+
+                    </div>
+
+                    <p class="hero-footnote">
+                        توجه: این صفحه صرفاً برای معرفی پروژه است؛
+                        سامانه اصلی در لینک جداگانه قرار دارد.
+                    </p>
+
+                </div>
+
+
+                <div class="visual">
+
+                    <div class="visual-card">
+                        <div class="visual-symbol">✦</div>
+                        <h2>NexusBook</h2>
+                        <p>DISCOVER YOUR WORLD</p>
+                    </div>
+
+                    <div class="visual-badge badge-one">
+                        ✧ تجربه‌ای برای علاقه‌مندان کتاب
+                    </div>
+
+                    <div class="visual-badge badge-two">
+                        ◈ پلتفرم آنلاین کتاب
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+
+        <section class="section" id="about">
+
+            <div class="container about-grid">
+
+                <div class="about-text reveal">
+
+                    <div class="section-kicker">
+                        ABOUT THE PROJECT
+                    </div>
+
+                    <h3>
+                        NexusBook؛ فراتر از یک فهرست ساده کتاب
+                    </h3>
+
+                    <p>
+                        هدف نکسوس‌بوک ایجاد بستری برای دسترسی منظم به
+                        کتاب‌ها و فراهم کردن تجربه‌ای ساده‌تر برای
+                        علاقه‌مندان به مطالعه است.
+                    </p>
+
+                    <p>
+                        ساختار پروژه با تمرکز بر توسعه یک سامانه تحت وب،
+                        مدیریت اطلاعات کتاب‌ها، دسته‌بندی محتوا و ارائه
+                        امکانات کاربردی برای کاربران شکل گرفته است.
+                    </p>
+
+                    <p>
+                        نکسوس‌بوک با ترکیب طراحی رابط کاربری و توسعه
+                        سمت سرور، تلاش می‌کند یک تجربه یکپارچه از
+                        تعامل با یک فروشگاه آنلاین کتاب ارائه دهد.
+                    </p>
+
+                </div>
+
+
+                <div class="about-panel reveal">
+
+                    <div class="about-panel-title">
+                        مشخصات کلی پروژه
+                    </div>
+
+                    <div class="about-item">
+                        <div class="about-item-icon">◈</div>
+                        <div>
+                            <h4>نوع پروژه</h4>
+                            <p>سامانه آنلاین کتاب و فروشگاه کتاب</p>
+                        </div>
+                    </div>
+
+                    <div class="about-item">
+                        <div class="about-item-icon">⌘</div>
+                        <div>
+                            <h4>معماری توسعه</h4>
+                            <p>وب‌اپلیکیشن با بک‌اند مبتنی بر Django</p>
+                        </div>
+                    </div>
+
+                    <div class="about-item">
+                        <div class="about-item-icon">▤</div>
+                        <div>
+                            <h4>مدیریت محتوا</h4>
+                            <p>دسته‌بندی و سازمان‌دهی اطلاعات کتاب‌ها</p>
+                        </div>
+                    </div>
+
+                    <div class="about-item">
+                        <div class="about-item-icon">◎</div>
+                        <div>
+                            <h4>هدف اصلی</h4>
+                            <p>ایجاد تجربه‌ای ساده و منظم برای کاربران</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <section class="section features-section" id="features">
+
+            <div class="container">
+
+                <div class="section-heading center reveal">
+                    <div class="section-kicker">CORE FEATURES</div>
+                    <h2>قابلیت‌های نکسوس‌بوک</h2>
+                    <p>
+                        بخش‌های مختلف سامانه برای مدیریت بهتر تجربه کاربران
+                        طراحی شده‌اند.
+                    </p>
+                </div>
+
+
+                <div class="feature-grid">
+
+                    <article class="feature-card reveal">
+                        <div class="feature-icon">⌕</div>
+                        <h3>دسترسی به کتاب‌ها</h3>
+                        <p>
+                            بستری برای مشاهده و بررسی کتاب‌های موجود
+                            و پیدا کردن عنوان‌های مورد علاقه.
+                        </p>
+                    </article>
+
+                    <article class="feature-card reveal">
+                        <div class="feature-icon">▤</div>
+                        <h3>دسته‌بندی موضوعی</h3>
+                        <p>
+                            سازمان‌دهی کتاب‌ها بر اساس موضوعات مختلف
+                            برای دسترسی ساده‌تر به محتوا.
+                        </p>
+                    </article>
+
+                    <article class="feature-card reveal">
+                        <div class="feature-icon">⌂</div>
+                        <h3>مدیریت آدرس‌ها</h3>
+                        <p>
+                            امکان مدیریت آدرس‌های کاربر و تعیین
+                            آدرس پیش‌فرض در سامانه.
+                        </p>
+                    </article>
+
+                    <article class="feature-card reveal">
+                        <div class="feature-icon">◉</div>
+                        <h3>ساختار کاربرمحور</h3>
+                        <p>
+                            طراحی بخش‌های مختلف با هدف ساده‌تر شدن
+                            تعامل کاربران با سامانه.
+                        </p>
+                    </article>
+
+                    <article class="feature-card reveal">
+                        <div class="feature-icon">⌘</div>
+                        <h3>ساختار فنی مبتنی بر API</h3>
+                        <p>
+                            استفاده از API برای ارتباط بخش‌های مختلف
+                            سامانه و مدیریت داده‌ها.
+                        </p>
+                    </article>
+
+                    <article class="feature-card reveal">
+                        <div class="feature-icon">◇</div>
+                        <h3>توجه به استانداردهای وب</h3>
+                        <p>
+                            توجه به ساختار معنایی صفحات،
+                            داده‌های ساختاریافته و SEO.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORIES -->
+
+        <section class="section" id="categories">
+
+            <div class="container">
+
+                <div class="section-heading center reveal">
+                    <div class="section-kicker">BOOK CATEGORIES</div>
+                    <h2>موضوعات مختلف کتاب‌ها</h2>
+                    <p>
+                        نکسوس‌بوک برای علاقه‌مندی‌های متنوع،
+                        دسته‌بندی‌های موضوعی در نظر گرفته است.
+                    </p>
+                </div>
+
+
+                <div class="category-grid">
+
+                    <div class="category reveal">
+                        <div class="category-icon">📖</div>
+                        <div>
+                            <h3>داستان و رمان</h3>
+                            <p>Fiction</p>
+                        </div>
+                    </div>
+
+                    <div class="category reveal">
+                        <div class="category-icon">🧠</div>
+                        <div>
+                            <h3>خودیاری</h3>
+                            <p>Self Help</p>
+                        </div>
+                    </div>
+
+                    <div class="category reveal">
+                        <div class="category-icon">🔬</div>
+                        <div>
+                            <h3>علم و دانش</h3>
+                            <p>Science</p>
+                        </div>
+                    </div>
+
+                    <div class="category reveal">
+                        <div class="category-icon">🏛️</div>
+                        <div>
+                            <h3>تاریخ</h3>
+                            <p>History</p>
+                        </div>
+                    </div>
+
+                    <div class="category reveal">
+                        <div class="category-icon">💼</div>
+                        <div>
+                            <h3>کسب‌وکار</h3>
+                            <p>Business</p>
+                        </div>
+                    </div>
+
+                    <div class="category reveal">
+                        <div class="category-icon">🧸</div>
+                        <div>
+                            <h3>کودک و نوجوان</h3>
+                            <p>Children</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TECHNOLOGY -->
+
+        <section class="section features-section" id="technology">
+
+            <div class="container">
+
+                <div class="section-heading center reveal">
+                    <div class="section-kicker">TECHNOLOGY</div>
+                    <h2>زیرساخت فنی پروژه</h2>
+                    <p>
+                        نگاهی به فناوری‌ها و استانداردهای مورد استفاده
+                        در توسعه NexusBook.
+                    </p>
+                </div>
+
+
+                <div class="tech-grid">
+
+                    <div class="tech-card reveal">
+                        <span>DJ</span>
+                        <h3>Django</h3>
+                        <p>Backend Framework</p>
+                    </div>
+
+                    <div class="tech-card reveal">
+                        <span>API</span>
+                        <h3>REST API</h3>
+                        <p>Data Communication</p>
+                    </div>
+
+                    <div class="tech-card reveal">
+                        <span>HTML</span>
+                        <h3>HTML5</h3>
+                        <p>Semantic Structure</p>
+                    </div>
+
+                    <div class="tech-card reveal">
+                        <span>CSS</span>
+                        <h3>CSS3</h3>
+                        <p>Interface Styling</p>
+                    </div>
+
+                    <div class="tech-card reveal">
+                        <span>JS</span>
+                        <h3>JavaScript</h3>
+                        <p>Client-side Interaction</p>
+                    </div>
+
+                    <div class="tech-card reveal">
+                        <span>SEO</span>
+                        <h3>Structured Data</h3>
+                        <p>Search Engine Optimization</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ENTRY GUIDE -->
+
+        <section class="section entry-section" id="entry">
+
+            <div class="container">
+
+                <div class="section-heading center reveal">
+                    <div class="section-kicker">ACCESS THE PLATFORM</div>
+                    <h2>چطور وارد نکسوس‌بوک شویم؟</h2>
+                    <p>
+                        برای مشاهده نسخه واقعی پروژه و استفاده از امکانات آن،
+                        مراحل زیر را دنبال کنید.
+                    </p>
+                </div>
+
+
+                <div class="entry-card reveal">
+
+                    <div class="entry-content">
+
+                        <div class="entry-label">
+                            راهنمای دسترسی به سامانه
+                        </div>
+
+                        <h2>
+                            مقصد شما، وب‌سایت اصلی NexusBook است.
+                        </h2>
+
+                        <p>
+                            صفحه‌ای که اکنون مشاهده می‌کنید، نسخه معرفی
+                            و ارائه پروژه است و به‌عنوان صفحه ورودی
+                            برای بازدیدکنندگان طراحی شده است.
+
+                            فروشگاه و امکانات اصلی در یک آدرس مستقل
+                            قرار دارند.
+                        </p>
+
+                        <p>
+                            با انتخاب دکمه مقابل، به وب‌سایت اصلی
+                            منتقل می‌شوید و می‌توانید محیط واقعی
+                            نکسوس‌بوک را مشاهده کنید.
+                        </p>
+
+                    </div>
+
+
+                    <div class="entry-action">
+
+                        <h3>ورود به سامانه اصلی</h3>
+
+                        <p>
+                            این لینک شما را از صفحه معرفی به
+                            وب‌سایت اصلی NexusBook هدایت می‌کند.
+                        </p>
+
+                        <div class="url-box">
+                            isa-geek-therapist-disco.trycloudflare.com
+                        </div>
+
+                        <a href="https://isa-geek-therapist-disco.trycloudflare.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="button button-primary">
+                            ورود به وب‌سایت اصلی NexusBook
+                            ↗
+                        </a>
+
+                        <div class="external-note">
+                            <strong>External Link</strong>
+                            · باز شدن سامانه در صفحه جدید
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="notice reveal">
+                    <div class="notice-icon">ⓘ</div>
+                    <p>
+                        <strong>توجه مهم:</strong>
+                        این وب‌سایت یک صفحه معرفی مستقل است و
+                        فروشگاه اصلی محسوب نمی‌شود. برای بررسی
+                        امکانات واقعی، مشاهده صفحات و تعامل با
+                        سامانه، حتماً از لینک «ورود به وب‌سایت اصلی»
+                        استفاده کنید.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL CTA -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="final-cta reveal">
+
+                    <div class="section-kicker">
+                        EXPLORE THE REAL PLATFORM
+                    </div>
+
+                    <h2>
+                        حالا نوبت ورود به دنیای NexusBook است.
+                    </h2>
+
+                    <p>
+                        معرفی پروژه را مشاهده کردید.
+                        برای بررسی نسخه اجرایی، امکانات و تجربه کار با
+                        سامانه، از طریق دکمه زیر وارد وب‌سایت اصلی شوید.
+                    </p>
+
+                    <a href="https://isa-geek-therapist-disco.trycloudflare.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="button button-primary">
+                        ورود به سامانه اصلی NexusBook
+                        ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container footer-content">
+
+            <a href="#home" class="brand">
+                <div class="brand-icon">N</div>
+                <div>Nexus<span>Book</span></div>
+            </a>
+
+            <p>
+                صفحه معرفی و ارائه پروژه NexusBook
+                © <span id="year"></span>
+            </p>
+
+            <a href="https://isa-geek-therapist-disco.trycloudflare.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                وب‌سایت اصلی ↗
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const root = document.documentElement;
+
+        const themeToggle = document.getElementById("themeToggle");
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        // THEME
+
+        function changeTheme(theme) {
+
+            root.dataset.theme = theme;
+
+            themeToggle.textContent =
+                theme === "dark" ? "☀" : "☾";
+
+            themeToggle.setAttribute(
+                "aria-label",
+                theme === "dark" ? "تم روشن" : "تم تاریک"
+            );
+
+            document
+                .querySelector('meta[name="theme-color"]')
+                .setAttribute(
+                    "content",
+                    theme === "dark" ? "#08140f" : "#f7f8f4"
+                );
+
+            try {
+                localStorage.setItem("nexusbook-theme", theme);
+            } catch (error) {}
+        }
+
+        let savedTheme = null;
+
+        try {
+            savedTheme = localStorage.getItem("nexusbook-theme");
+        } catch (error) {}
+
+        changeTheme(savedTheme === "dark" ? "dark" : "light");
+
+        themeToggle.addEventListener("click", () => {
+
+            changeTheme(
+                root.dataset.theme === "light" ? "dark" : "light"
+            );
+
+        });
+
+
+        // MOBILE MENU
+
+        function closeMenu() {
+
+            navLinks.classList.remove("open");
+
+            menuToggle.textContent = "☰";
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+        }
+
+        menuToggle.addEventListener("click", () => {
+
+            const open = navLinks.classList.toggle("open");
+
+            menuToggle.textContent = open ? "✕" : "☰";
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(open)
+            );
+
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", closeMenu);
+
+        });
+
+        document.addEventListener("click", event => {
+
+            if (
+                !navLinks.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+                closeMenu();
+            }
+
+        });
+
+
+        // SCROLL ANIMATION
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+        if ("IntersectionObserver" in window) {
+
+            const observer = new IntersectionObserver(entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("show");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.1
+            });
+
+            revealElements.forEach(element => {
+                observer.observe(element);
+            });
+
+        } else {
+
+            revealElements.forEach(element => {
+                element.classList.add("show");
+            });
+
+        }
+
+
+        // YEAR
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>
