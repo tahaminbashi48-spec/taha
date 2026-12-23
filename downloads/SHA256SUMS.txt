@@ -1,0 +1,3 @@
+ba5de5fd5f548b8f4e87e53e720151c5fede5e6243a1e725bec3baa66ca3231c  NexusBook-1.0.0-amd64.deb
+4a787404a68145e46f69c20913c4aa1d0082dff2970ff063ee9d44fc7aed800a  NexusBook-1.0.0-android.apk
+ab67e33b343502cb098318a03ea1259afe4f00478d3abb7ea34fb4a931993e48  NexusBook-Setup-1.0.0.exe
